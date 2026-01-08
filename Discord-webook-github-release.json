@@ -1,5 +1,5 @@
 {
-  "name": "Discord on Pterodactyl/Wings Release",
+  "name": "Discord on pterodactyl/panel Release",
   "nodes": [
     {
       "parameters": {
@@ -10,7 +10,7 @@
             }
           ]
         },
-        "feedUrl": "https://github.com/pterodactyl/wings/releases.atom"
+        "feedUrl": "https://github.com/pterodactyl/panel/releases.atom"
       },
       "type": "n8n-nodes-base.rssFeedReadTrigger",
       "typeVersion": 1,
@@ -18,13 +18,13 @@
         0,
         0
       ],
-      "id": "5cfd392c-7aa1-4870-a79e-320f9adad7e3",
+      "id": "a62d13c4-5af2-429a-8df2-551749f640f7",
       "name": "RSS Feed Trigger"
     },
     {
       "parameters": {
         "authentication": "webhook",
-        "content": "<@DISCORD_USER_ID_HERE____DISCORD_USER_ID_HERE____DISCORD_USER_ID_HERE____DISCORD_USER_ID_HERE____DISCORD_USER_ID_HERE____DISCORD_USER_ID_HERE____DISCORD_USER_ID_HERE____DISCORD_USER_ID_HERE____DISCORD_USER_ID_HERE____>",
+        "content": "<@683002779396079667>",
         "options": {
           "avatar_url": "https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png",
           "username": "n8n webhook"
@@ -32,7 +32,7 @@
         "embeds": {
           "values": [
             {
-              "description": "={{ $json.content\n  .replace(/<h3>(.*?)<\\/h3>/g, '### $1')\n  .replace(/<a [^>]*href=\"([^\"]*)\"[^>]*>(.*?)<\\/a>/g, '[$2]($1)')\n  .replace(/<li>([\\s\\S]*?)<\\/li>/g, '- $1')\n  .replace(/<code>(.*?)<\\/code>/g, '`$1`')\n  .replace(/<\\/?ul>/g, '')\n  .trim()\n}}",
+              "description": "={{ $json.content\n  .replace(/<h[1-3]>(.*?)<\\/h[1-3]>/g, '### $1')\n  .replace(/<h4>(.*?)<\\/h4>/g, '#### $1')\n  .replace(/<pre[^>]*><code>([\\s\\S]*?)<\\/code><\\/pre>/g, '```\\n$1\\n```')\n  .replace(/<a [^>]*href=\"([^\"]*)\"[^>]*>(.*?)<\\/a>/g, '[$2]($1)')\n  .replace(/<li>([\\s\\S]*?)<\\/li>/g, '- $1')\n  .replace(/<code>(.*?)<\\/code>|<tt>(.*?)<\\/tt>/g, '`$1$2`')\n  .replace(/<p>([\\s\\S]*?)<\\/p>/g, '$1\\n')\n  .replace(/<br\\s*\\/?>/g, '\\n')\n  .replace(/<\\/?(ul|strong|div|span)[^>]*>/g, '')\n  .trim()\n}}",
               "author": "=",
               "color": "#0095FF",
               "timestamp": "={{ $json.isoDate }}",
@@ -47,36 +47,18 @@
         224,
         0
       ],
-      "id": "e2d57dab-e731-4179-9408-28b79fe2c7f3",
+      "id": "dac65f08-a26a-406d-8696-ac4a54d19fa7",
       "name": "Discord",
-      "webhookId": "a6159b4c-016e-4afd-9b79-46e7b7727d5d",
+      "webhookId": "076d4114-ae6b-433e-8ebf-4406d050a9e3",
       "credentials": {
         "discordWebhookApi": {
           "id": "ijI5387vu4CUpBvX",
-          "name": "Discord webhook URL"
+          "name": "mc server discord github releases channel"
         }
       }
     }
   ],
-  "pinData": {
-    "RSS Feed Trigger": [
-      {
-        "json": {
-          "title": "v1.12.0",
-          "link": "https://github.com/pterodactyl/wings/releases/tag/v1.12.0",
-          "pubDate": "2026-01-06T00:10:54.000Z",
-          "author": "github-actions[bot]",
-          "content": "<h3>Fixed</h3>\n<ul>\n<li><a href=\"https://github.com/pterodactyl/panel/security/advisories/GHSA-8c39-xppg-479c\">CVE-2025-68954</a></li>\n<li><a href=\"https://github.com/pterodactyl/panel/security/advisories/GHSA-8w7m-w749-rx98\">CVE-2025-69199</a></li>\n<li><a href=\"https://github.com/pterodactyl/wings/security/advisories/GHSA-2497-gp99-2m74\">CVE-2026-21696</a></li>\n<li>Fixes folders not being sorted before files when returning list of directory contents (<a href=\"https://github.com/pterodactyl/panel/issues/5078\" data-hovercard-type=\"issue\" data-hovercard-url=\"/pterodactyl/panel/issues/5078/hovercard\">#5078</a>)</li>\n<li>User-defined labels not being passed to environment (<a href=\"https://github.com/pterodactyl/wings/pulls/191\">#191</a>)</li>\n<li>Fixes handling of termination signals for containers (<a href=\"https://github.com/pterodactyl/wings/pulls/192\">#192</a>)</li>\n<li>Fixes logic to use base2 (1024, *bibyte) when calculating memory limits (<a href=\"https://github.com/pterodactyl/wings/pulls/190\">#190</a>)</li>\n<li>Fixes hard-links being counted multiple times when calculating disk usage (<a href=\"https://github.com/pterodactyl/wings/pulls/181\">#181</a>)</li>\n</ul>\n<h3>Added</h3>\n<ul>\n<li>Support relative file paths for the Wings config (<a href=\"https://github.com/pterodactyl/wings/pull/180\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/pterodactyl/wings/pull/180/hovercard\">#180</a>)</li>\n<li>Support mounting generated <code>/etc/passwd</code> files to containers (<a href=\"https://github.com/pterodactyl/wings/pulls/197\">#197</a>)</li>\n</ul>",
-          "contentSnippet": "Fixed\nCVE-2025-68954\nCVE-2025-69199\nCVE-2026-21696\nFixes folders not being sorted before files when returning list of directory contents (#5078)\nUser-defined labels not being passed to environment (#191)\nFixes handling of termination signals for containers (#192)\nFixes logic to use base2 (1024, *bibyte) when calculating memory limits (#190)\nFixes hard-links being counted multiple times when calculating disk usage (#181)\nAdded\nSupport relative file paths for the Wings config (#180)\nSupport mounting generated /etc/passwd files to containers (#197)",
-          "id": "tag:github.com,2008:Repository/91565876/v1.12.0",
-          "isoDate": "2026-01-06T00:10:54.000Z"
-        },
-        "pairedItem": {
-          "item": 0
-        }
-      }
-    ]
-  },
+  "pinData": {},
   "connections": {
     "RSS Feed Trigger": {
       "main": [
@@ -95,11 +77,11 @@
     "executionOrder": "v1",
     "availableInMCP": false
   },
-  "versionId": "1a20bee0-4b88-4040-9c48-ec285d20639c",
+  "versionId": "41b7c8a9-0b01-4070-821f-f8b172858729",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "7f0e2d1aca2fb4fba74b009e60a2bba82779d77f4799a53748615542821a6790"
   },
-  "id": "Iv79090VCx78RDk4",
+  "id": "8tEaesDIiXxptSCc",
   "tags": []
 }
